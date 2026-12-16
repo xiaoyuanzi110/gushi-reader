@@ -1,23 +1,5 @@
-/* 楷体子集（霞鹜文楷屏幕版，SIL OFL 1.1）
-   按 poems.json 等文件的全部用字裁剪，约 1 MB；桌面端有系统楷体时不会用到它 */
-@font-face {
-    font-family: "WenKai Screen";
-    font-style: normal;
-    font-weight: 400;
-    font-display: swap;
-    src: url("kai-subset.woff2") format("woff2");
-}
-
-/* 字体切换：默认楷体，body[data-font] 覆盖 */
-body[data-font="song"] {
-    --font-title: "Noto Serif CJK SC", "Noto Serif SC", "Songti SC", "SimSun", serif;
-    --font-body: "Noto Serif CJK SC", "Noto Serif SC", "Songti SC", "SimSun", serif;
-}
-
-body[data-font="hei"] {
-    --font-title: -apple-system, "PingFang SC", "Noto Sans CJK SC", "Microsoft YaHei", sans-serif;
-    --font-body: -apple-system, "PingFang SC", "Noto Sans CJK SC", "Microsoft YaHei", sans-serif;
-}
+/* 引入霞鹜文楷 CDN（import 版，只负责注册字体，不会优先显示） */
+@import url("https://cdnjs.cloudflare.com/ajax/libs/lxgw-wenkai-webfont/1.7.0/lxgwwenkai-regular.css");
 
 :root {
     --bg-color: #0f1419;
@@ -27,8 +9,9 @@ body[data-font="hei"] {
     --hover-color: #ffffff;
     --trans-color: #aebbc7;
 
-    --font-title: "STXingkai", "Xingkai SC", "KaiTi", "STKaiti", "WenKai Screen", "LXGW WenKai", serif;
-    --font-body: "LXGW WenKai", "Kaiti SC", "KaiTi", "STKaiti", "WenKai Screen", "Noto Serif SC", "Songti SC", "SimSun", serif;
+    /* 顺序重点：系统楷体全部放前面，找到就直接用；全部找不到才落到霞鹜 */
+    --font-title: "KaiTi", "STKaiti", "Kaiti SC", "DFKai-SB", "LXGW WenKai", serif;
+    --font-body: "KaiTi", "STKaiti", "Kaiti SC", "DFKai-SB", "LXGW WenKai", serif;
 }
 
 body[data-theme="light"] {
@@ -175,7 +158,6 @@ body {
     white-space: nowrap;
 }
 
-/* 拼音 */
 ruby {
     position: relative;
     display: inline-block;
@@ -203,7 +185,6 @@ rt {
     display: block;
 }
 
-/* 悬停高亮：原文与译文一起亮 */
 .poem-line,
 .prose-line,
 .quote-item,
@@ -227,7 +208,6 @@ body.show-trans .prose-sentence-wrap:hover .trans-line {
     text-shadow: 0 0 10px var(--accent-color);
 }
 
-/* 背诵模式 */
 .show-in-first-char {
     display: none;
 }
@@ -290,7 +270,6 @@ body.show-trans .prose-sentence-wrap:hover .trans-line {
     display: none;
 }
 
-/* 朗读跟随高亮 */
 .recitable-unit.reading {
     color: var(--hover-color);
     text-shadow: 0 0 12px var(--accent-color), 0 0 22px rgba(143, 184, 216, 0.35);
@@ -310,7 +289,6 @@ body.show-trans .prose-sentence-wrap:hover .trans-line {
     text-shadow: 0 0 12px var(--accent-color), 0 0 22px rgba(143, 184, 216, 0.35);
 }
 
-/* 底部工具栏 */
 #toolbar {
     position: fixed;
     bottom: 1rem;
@@ -376,7 +354,6 @@ body.study-mode #btn-space {
     background: rgba(143, 184, 216, 0.15);
 }
 
-/* 目录菜单 */
 #menu {
     position: fixed;
     top: 0;
@@ -469,7 +446,6 @@ body.study-mode #btn-space {
     cursor: pointer;
 }
 
-/* 译文对照分屏 */
 .trans-line {
     display: none;
 }
@@ -548,7 +524,6 @@ body.show-trans .quote-item {
     padding-left: 1.5rem;
 }
 
-/* 移动端适配 */
 @media (max-width: 720px) {
     #title {
         font-size: 1.9rem;
