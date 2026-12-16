@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <link rel="icon" href="data:,">
+    <title>古诗文浏览</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <canvas id="bg-canvas"></canvas>
+
+    <div id="menu" class="hidden">
+        <div class="menu-content">
+            <div class="menu-header">
+                <h2>篇目索引</h2>
+                <button id="btn-menu-close" aria-label="关闭">×</button>
+            </div>
+            <ul id="menu-list"></ul>
+            <div class="menu-hint">点击空白处、× 或按 Esc 关闭</div>
+        </div>
+    </div>
+
+    <div id="app">
+        <div id="title">加载中...</div>
+        <div id="author"></div>
+        <div id="content"></div>
+    </div>
+
+    <div id="toolbar">
+        <button id="btn-menu" title="目录 (Esc)">目</button>
+        <button id="btn-prev" title="上一篇 (←)">◀</button>
+        <button id="btn-next" title="下一篇 (→)">▶</button>
+        <button id="btn-study" title="背诵 (M)">诵</button>
+        <button id="btn-space" title="提示 (Space)">提</button>
+        <button id="btn-pinyin" title="注音 (P)">音</button>
+        <button id="btn-trans" title="译文 (T)">译</button>
+        <button id="btn-read" title="朗读 (L)">读</button>
+        <button id="btn-audio" title="环境音 (A)">声</button>
+        <button id="btn-theme" title="日夜 (D)">日</button>
+    </div>
+
+    <script src="effects.js"></script>
+    <script src="script.js"></script>
+</body>
+
+</html>
