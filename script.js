@@ -730,3 +730,50 @@ bindMenuClose();
 initTouchSwipe();
 initContentClick();
 loadData();
+
+// ================= 字体切换 =================
+(function () {
+    const FONTS = [
+        { key: 'kai', label: '楷', title: '字体：楷体（默认）' },
+        { key: 'song', label: '宋', title: '字体：宋体（小字更清晰）' },
+        { key: 'hei', label: '黑', title: '字体：黑体（最清晰）' }
+    ];
+    const btn = document.getElementById('btn-font');
+    if (!btn) return;
+
+    let idx = FONTS.findIndex(f => f.key === localStorage.getItem('font'));
+    if (idx < 0) idx = 0;
+
+    function apply() {
+        const f = FONTS[idx];
+        if (f.key === 'kai') {
+            document.body.removeAttribute('data-font');
+        } else {
+            document.body.setAttribute('data-font', f.key);
+        }
+        btn.textContent = f.label;
+        btn.title = f.title + ' (F)';
+        localStorage.setItem('font', f.key);
+    }
+
+    function next() {
+        idx = (idx + 1) % FONTS.length;
+        apply();
+    }
+
+    btn.addEventListener('click', (e) => {
+        e.preventDefault();
+        next();
+        btn.blur();
+    });
+
+    document.addEventListener('keydown', (e) => {
+        if (e.key !== 'f' && e.key !== 'F') return;
+        if (e.ctrlKey || e.metaKey || e.altKey) return;
+        const menu = document.getElementById('menu');
+        if (menu && !menu.classList.contains('hidden')) return;
+        next();
+    });
+
+    apply();
+})();

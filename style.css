@@ -1,6 +1,23 @@
-@import url('https://cdn.staticfile.org/lxgw-wenkai-webfont/1.7.0/style.css');
-@import url('https://fastly.jsdelivr.net/npm/lxgw-wenkai-webfont@1.7.0/style.css');
-@import url('https://cdn.staticfile.org/lxgw-wenkai-screen-webfont/1.7.0/style.css');
+/* 楷体子集（霞鹜文楷屏幕版，SIL OFL 1.1）
+   按 poems.json 等文件的全部用字裁剪，约 1 MB；桌面端有系统楷体时不会用到它 */
+@font-face {
+    font-family: "WenKai Screen";
+    font-style: normal;
+    font-weight: 400;
+    font-display: swap;
+    src: url("kai-subset.woff2") format("woff2");
+}
+
+/* 字体切换：默认楷体，body[data-font] 覆盖 */
+body[data-font="song"] {
+    --font-title: "Noto Serif CJK SC", "Noto Serif SC", "Songti SC", "SimSun", serif;
+    --font-body: "Noto Serif CJK SC", "Noto Serif SC", "Songti SC", "SimSun", serif;
+}
+
+body[data-font="hei"] {
+    --font-title: -apple-system, "PingFang SC", "Noto Sans CJK SC", "Microsoft YaHei", sans-serif;
+    --font-body: -apple-system, "PingFang SC", "Noto Sans CJK SC", "Microsoft YaHei", sans-serif;
+}
 
 :root {
     --bg-color: #0f1419;
@@ -10,8 +27,8 @@
     --hover-color: #ffffff;
     --trans-color: #aebbc7;
 
-    --font-title: "STXingkai", "Xingkai SC", "KaiTi", "STKaiti", "LXGW WenKai", serif;
-    --font-body: "LXGW WenKai", "LXGW WenKai Screen", "Kaiti SC", "KaiTi", "STKaiti", "Noto Serif SC", "Songti SC", "SimSun", serif;
+    --font-title: "STXingkai", "Xingkai SC", "KaiTi", "STKaiti", "WenKai Screen", "LXGW WenKai", serif;
+    --font-body: "LXGW WenKai", "Kaiti SC", "KaiTi", "STKaiti", "WenKai Screen", "Noto Serif SC", "Songti SC", "SimSun", serif;
 }
 
 body[data-theme="light"] {
