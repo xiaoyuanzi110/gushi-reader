@@ -1,8 +1,6 @@
+@import url('https://cdn.staticfile.org/lxgw-wenkai-webfont/1.7.0/style.css');
 @import url('https://fastly.jsdelivr.net/npm/lxgw-wenkai-webfont@1.7.0/style.css');
-@import url('https://gcore.jsdelivr.net/npm/lxgw-wenkai-webfont@1.7.0/style.css');
-@import url('https://unpkg.com/lxgw-wenkai-webfont@1.7.0/style.css');
-
-
+@import url('https://cdn.staticfile.org/lxgw-wenkai-screen-webfont/1.7.0/style.css');
 
 :root {
     --bg-color: #0f1419;
@@ -12,8 +10,8 @@
     --hover-color: #ffffff;
     --trans-color: #aebbc7;
 
-    --font-title: "STXingkai", "Xingkai SC", "KaiTi", "STKaiti", serif;
-    --font-body: "LXGW WenKai", "Kaiti SC", "KaiTi", "STKaiti", "Noto Serif SC", "Songti SC", "SimSun", serif;
+    --font-title: "STXingkai", "Xingkai SC", "KaiTi", "STKaiti", "LXGW WenKai", serif;
+    --font-body: "LXGW WenKai", "LXGW WenKai Screen", "Kaiti SC", "KaiTi", "STKaiti", "Noto Serif SC", "Songti SC", "SimSun", serif;
 }
 
 body[data-theme="light"] {
